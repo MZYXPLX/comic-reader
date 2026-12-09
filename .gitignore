@@ -1,0 +1,9 @@
+node_modules/
+dist/
+samples/
+# Test pages supplied by users (not ours to publish); the generated sample.pdf is fine.
+test-comics/*
+!test-comics/sample.pdf
+.env*
+.netlify/
+.claude/

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Comic Reader</title>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">Comic Reader <span class="tag">MVP</span></div>
+      <div class="file" id="file-name"></div>
+      <nav class="tabs" id="tabs" hidden>
+        <button type="button" data-view="inspect">Inspect</button>
+        <button type="button" data-view="read" disabled>Read</button>
+      </nav>
+      <label class="dir">
+        <span>Reading direction</span>
+        <select id="dir">
+          <option value="ltr">Left to right</option>
+          <option value="rtl">Right to left (manga)</option>
+        </select>
+      </label>
+      <label class="dir" title="How panels are found. The AI model handles art that crosses gutters, coloured gutters and panels that run off the page.">
+        <span>Panels</span>
+        <select id="finder">
+          <option value="model">AI model</option>
+          <option value="gutters">Gutters only</option>
+        </select>
+      </label>
+      <button type="button" id="open-another" class="ghost">Open</button>
+      <input type="file" id="file-input" accept="application/pdf,.pdf,.cbz,.zip,image/*" multiple hidden />
+      <input type="file" id="folder-input" webkitdirectory multiple hidden />
+    </header>
+    <div class="progress" id="progress" hidden>
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+      <span id="progress-text"></span>
+    </div>
+
+    <main>
+      <section id="upload" class="upload">
+        <div class="upload-copy">
+          <h1>Open a comic</h1>
+          <p>Drop in a PDF or a set of page images. The app finds the panels and speech bubbles on every page, cuts them into separate pieces, and lets you read one panel and one bubble at a time.</p>
+          <p class="muted">Files are processed in this browser. Nothing is uploaded.</p>
+          <p><button type="button" class="primary" id="demo">Try the demo comic</button></p>
+          <p class="muted small"><em>My Secret Marriage</em> #8 (1954), a public-domain romance comic, 36 pages.</p>
+        </div>
+        <div class="upload-inputs">
+          <div class="drop-group">
+            <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files">
+              <strong>Drop files or a folder here</strong>
+              <span>or click to choose files</span>
+              <span class="formats">PDF, CBZ, JPG, PNG, WebP</span>
+            </div>
+            <button type="button" class="ghost folder-btn" id="choose-folder">Choose a folder of page images</button>
+          </div>
+          <form class="url-form" id="url-form">
+            <label for="url-input">Or paste a link</label>
+            <div class="url-row">
+              <input id="url-input" type="url" placeholder="https://" required autocomplete="off" spellcheck="false" />
+              <button type="submit" class="primary" id="url-submit">Open link</button>
+            </div>
+            <p class="muted small">A web page showing the comic's pages, or a direct link to a PDF, CBZ or image. Pages are fetched a few per second, and only where the site's robots.txt allows it.</p>
+          </form>
+          <section class="paste" id="paste" aria-labelledby="paste-title">
+            <div class="paste-head">
+              <span id="paste-title" class="paste-title">Or paste page images</span>
+              <kbd>Ctrl</kbd><span class="plus">+</span><kbd>V</kbd>
+            </div>
+            <p class="muted small" id="paste-hint">Copy a page image (right-click it, Copy image) and press Ctrl+V anywhere on this screen. Each paste adds the next page, in the order you paste.</p>
+            <ol class="tray" id="tray" hidden></ol>
+            <div class="tray-actions" id="tray-actions" hidden>
+              <button type="button" class="ghost" id="tray-clear">Clear</button>
+              <button type="button" class="primary" id="tray-open">Read pasted pages</button>
+            </div>
+          </section>
+        </div>
+        <p class="error" id="upload-error" role="alert"></p>
+      </section>
+
+      <section id="inspect" class="inspect" hidden>
+        <aside class="side">
+          <label class="check"><input type="checkbox" id="hide-empty" /> Hide pages with no comic</label>
+          <div class="grid" id="grid"></div>
+        </aside>
+        <div class="detail" id="detail"></div>
+      </section>
+
+      <section id="read" class="read" hidden>
+        <div class="stage" id="stage"></div>
+        <footer class="readbar">
+          <button type="button" id="prev" class="ghost">Back</button>
+          <span class="read-status" id="read-status"></span>
+          <button type="button" id="next" class="primary">Next</button>
+          <span class="spacer"></span>
+          <button type="button" id="mode" class="ghost">Zoomed to panel</button>
+          <label class="check"><input type="checkbox" id="first-with-panel" /> Show first bubble with its panel</label>
+          <span class="muted key-hint" id="key-hint"></span>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

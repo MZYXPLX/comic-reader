@@ -1,0 +1,28 @@
+{
+  "name": "comic-reader",
+  "version": "1.0.0",
+  "description": "Reads comics one panel and one speech bubble at a time.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.1.0",
+    "@fontsource/ibm-plex-sans": "^5.1.0",
+    "fflate": "^0.8.2",
+    "onnxruntime-web": "^1.31.1",
+    "pdfjs-dist": "^4.8.69",
+    "playwright-core": "^1.49.1"
+  },
+  "private": true
+}

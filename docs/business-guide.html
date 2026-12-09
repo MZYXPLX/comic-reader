@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Reader Business Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a business plan a founder acts on, dense and exact
+   IDEA the guide is laid out like a comic page: bordered panels, white gutters, yellow caption boxes
+   PICTURE where one $4.99 subscription goes, per store, as ruled bars; then a live revenue calculator
+   COLOUR paper white, ink black, manga red #e8261b for money kept, caption yellow #ffd23f
+   TYPE Anton for titles + IBM Plex Sans for text
+   LAYOUT laptop: title panel left, money panel right; phone: title, money bars, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--panel:light-dark(#ffffff,#1c1c1c);--soft:light-dark(#f3f3f3,#262626);--line:light-dark(#111111,#e9e9e9);--red:light-dark(#e8261b,#ff5a4a);--cap:light-dark(#ffd23f,#ffd23f);--capink:#111;--mute:light-dark(#555,#b4b4b4);--blue:light-dark(#2457d6,#7aa2ff);--grey:light-dark(#9a9a9a,#6d6d6d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.page{max-width:1240px;margin:0 auto;padding:16px max(2vw,16px) 48px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+.p{border:3px solid var(--line);background:var(--panel);padding:clamp(18px,2.4vw,30px)}
+.cap{background:var(--cap);color:var(--capink);border:2px solid #111;padding:10px 14px;display:inline-block;font-weight:600;margin:0 0 14px;max-width:70ch}
+.cap a{color:#111}
+.r2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:10px 0;margin-bottom:6px}
+.scroll a{flex:none;border:2px solid var(--line);padding:6px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--panel)}
+.scroll a:hover,.scroll a:focus-visible{background:var(--cap);color:#111}
+.lede{font-size:18px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.phase{border-top:3px solid var(--line);padding-top:10px}
+.phase b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px}
+.bars{display:grid;gap:18px;margin-top:8px}
+.bar-h{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:6px}
+.bar{display:flex;height:46px;border:2px solid var(--line)}
+.bar span{height:100%;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}
+.key i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);vertical-align:-2px;margin-right:6px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:10px;align-items:center;margin-bottom:10px}
+.f label{font-size:15px}
+input[type=number]{font:16px "IBM Plex Sans",sans-serif;width:100%;padding:9px 10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:right}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font-family:Anton,Impact,sans-serif;font-size:clamp(40px,6vw,64px);line-height:1;margin:4px 0 6px}
+.big.neg{color:var(--red)}
+.out td{padding:7px 4px}
+.small{font-size:14px;color:var(--mute)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:900px){.r3{grid-template-columns:minmax(0,1fr)}.r12{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.r2,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--grey)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}.f{grid-template-columns:minmax(0,1fr) 7.5em}}
+@media(prefers-reduced-motion:no-preference){.bar span{transition:flex-basis .35s}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="row r2">
+  <section class="p">
+    <h1>Launch as a reader app, then grow into a comic store</h1>
+    <p class="lede">Your edge is the tech: any page becomes panel-by-panel, bubble-by-bubble reading with no manual work. The content is what costs you. So ship in three steps, adding paid content only once readers are there.</p>
+    <div class="phase"><b>1. Reader app</b>Readers bring their own DRM-free files (PDF, CBZ, images), plus a free public-domain shelf. Pro at <span class="num">$2.99/mo</span>, <span class="num">$19.99/yr</span> or <span class="num">$39.99</span> once.</div>
+    <div class="phase"><b>2. Creator platform</b>Indie creators upload their pages and get guided reading automatically. Paid chapters use coins, with most of the money going to the creator.</div>
+    <div class="phase"><b>3. Licensed catalog</b>A subscription for publishers' back catalogs at <span class="num">$4.99/mo</span> or <span class="num">$39.99/yr</span>. Sell the conversion tool to publishers too.</div>
+  </section>
+  <section class="p" aria-labelledby="split-h">
+    <h2 id="split-h">Where one $4.99 subscription goes</h2>
+    <p>This assumes a licensed catalog that pays the publisher 50% of what's left after the store's cut. In phase 1 there's no publisher share, so you keep most of every sale.</p>
+    <div class="bars" id="bars"></div>
+    <div class="key">
+      <span><i style="background:var(--grey)"></i>Store or card fees</span>
+      <span><i style="background:var(--cap)"></i>Publisher or creator</span>
+      <span><i style="background:var(--blue)"></i>Servers and images</span>
+      <span><i style="background:var(--red)"></i>You keep</span>
+    </div>
+    <p class="small" style="margin-top:12px">Store rates: Apple 15% in its Small Business Program (under $1M a year) and on subscriptions after a subscriber's first year; Google 10% service fee on subscriptions plus 5% if you use Google's billing (US/UK/EEA from June 30, 2026, as reported). The web column assumes standard US card processing of about 2.9% + 30¢. Running costs are taken as 15¢ per subscriber per month. All of these are assumptions.</p>
+  </section>
+</div>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#build">Build the app</a><a href="#content">Get content</a><a href="#pricing">Pricing</a><a href="#calc">Revenue calculator</a><a href="#costs">Costs</a><a href="#legal">Legal and risk</a><a href="#launch">Launch</a><a href="#roadmap">12-month plan</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="p row" id="build" style="display:block">
+  <h2>Turning the web app into a phone app</h2>
+  <p class="cap">Wrap the existing app with Capacitor. It's already plain TypeScript, and the detection, pdf.js and CBZ unpacking all run inside a phone's web view, so you keep one codebase for web, iOS and Android.</p>
+  <div class="row r3" style="margin:0">
+    <div>
+      <h3>What carries over as is</h3>
+      <ul>
+        <li>Panel and bubble detection (it runs in a web worker)</li>
+        <li>The reader, with its step-by-step reveal, zoom and RTL</li>
+        <li>Opening PDF, CBZ and image files from the phone's Files app or share sheet</li>
+        <li>Pasting images</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What has to change</h3>
+      <ul>
+        <li><b>Drop URL import from the store app.</b> It needs a server, and an app that pulls comics from other people's sites will get rejected for piracy. Keep it as a private tool for yourself.</li>
+        <li><b>Detect panels once, on your server, for catalog books.</b> Run the same code in Node, have a person check each page in an editor, and ship the results with the images. Readers then get pages a person has checked, not raw guesses.</li>
+        <li><b>Detect on the phone only for the reader's own files,</b> and cache the results so a book is analysed once.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What you still need to build</h3>
+      <ul>
+        <li>A correction editor to drag panels and fix bubbles (you need it for catalog checks and as a Pro feature)</li>
+        <li>Accounts, a library, reading progress synced across devices, and offline downloads</li>
+        <li>Purchases through a billing service such as RevenueCat</li>
+        <li>Protection for licensed books (encrypted downloads, screenshots blocked on Android). Publishers will ask for it.</li>
+        <li>Crash reports and analytics</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Tools and accounts</h3>
+  <p>Apple Developer Program <span class="num">$99/yr</span> and Google Play <span class="num">$25</span> one-time. Building for iOS needs a Mac or a cloud build service. Rough effort for one experienced developer: 3 to 6 weeks to a store-ready phase 1 reader, and 2 to 3 more months for the backend, editor and payments. Measure detection speed on a mid-range Android phone early. It's the most likely bottleneck, and pre-analysing catalog pages on your server avoids it.</p>
+  <p><b>Apple's reader-app rule:</b> apps that mainly show content bought elsewhere (books, magazines and similar) may let people sign in to an account paid for on your website. If you sell subscriptions on the web, check with Apple whether comics qualify before you plan around paying no store fee. The US rules on linking out to web payments are also still being decided in court (Epic v. Apple, sent back to the district court in 2026).</p>
+</section>
+
+<section class="p row" id="content" style="display:block">
+  <h2>Getting comics you're allowed to sell</h2>
+  <p class="cap">Marvel and DC run their own subscription apps and won't license to a startup. Start with content nobody else is fighting over, and offer publishers something they can't build themselves.</p>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Source</th><th>Cost to you</th><th>Deal shape</th><th>Catch</th></tr></thead>
+    <tbody>
+      <tr><td>Public domain (Golden Age comics, e.g. Digital Comic Museum, Comic Book Plus)</td><td>Free</td><td>None. Use it as the free shelf that shows off guided reading.</td><td>Check each title's copyright status and each site's terms for its scans. Old art and racist content need curating.</td></tr>
+      <tr><td>Creative Commons comics (e.g. Pepper&amp;Carrot, CC BY)</td><td>Free</td><td>Follow the licence: credit the author and the licence on every book.</td><td>Read each licence. NC (non-commercial) licences rule out paid use.</td></tr>
+      <tr><td>Indie and webcomic creators</td><td>A revenue share</td><td>The creator uploads. You pay them most of the coin and ad money (offer something simple, such as 70% of net) and a share of subscription money by reading time.</td><td>You need upload moderation and a DMCA takedown process.</td></tr>
+      <tr><td>Kickstarter and BackerKit comic creators</td><td>None, or they pay you</td><td>Creators deliver digital rewards to backers through your app.</td><td>A good wedge, but backers get the books free.</td></tr>
+      <tr><td>Small and mid-size publishers (back catalogs)</td><td>A revenue share, sometimes an advance</td><td>A share of net revenue, often around half, per title or by reading time. Terms of 2–5 years, listing territories and formats.</td><td>They'll want download protection, reporting and audit rights. An advance is money paid up front.</td></tr>
+      <tr><td>Japanese manga licensors</td><td>An advance plus translation</td><td>Per-title licences, usually through agents, with translation and lettering paid by you.</td><td>Shueisha and Kodansha run their own apps. Smaller publishers are realistic; expect slow and formal deals.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Sell the tool, not just the reading</h3>
+  <p>Publishers pay staff to mark up panels by hand for guided view. Your pipeline does it automatically, with a person checking the result. Offer conversion as a paid service (per page or per back catalog) and hand them the panel data for their own apps. It brings in money before you have readers, and it opens the door to licensing talks.</p>
+</section>
+
+<section class="p row" id="pricing" style="display:block">
+  <h2>Price points</h2>
+  <p class="cap">Price under the big subscriptions while you have no famous titles: $2.99 for the reader, $4.99 once there's a catalog.</p>
+  <div class="row r12" style="margin:0">
+    <div>
+      <h3>What readers pay elsewhere</h3>
+      <div class="wrap"><table>
+        <thead><tr><th>Service</th><th class="n">Monthly</th><th class="n">Yearly</th></tr></thead>
+        <tbody>
+          <tr><td>MANGA Plus MAX (Standard / Deluxe)</td><td class="n">$1.99 / $4.99</td><td class="n">–</td></tr>
+          <tr><td>Shonen Jump (VIZ)</td><td class="n">about $2.99–3.99</td><td class="n">–</td></tr>
+          <tr><td>Azuki (now Omoi)</td><td class="n">$4.99</td><td class="n">$49.99</td></tr>
+          <tr><td>DC Universe Infinite</td><td class="n">about $7.99</td><td class="n">about $74.99</td></tr>
+          <tr><td>Marvel Unlimited</td><td class="n">about $9.99</td><td class="n">about $69</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Prices come from news and review sites, not the official pages. Several conflict or may be out of date, so check them before you quote them.</p>
+    </div>
+    <div>
+      <h3>Recommended tiers</h3>
+      <div class="wrap"><table class="stack">
+        <thead><tr><th>Tier</th><th>Price</th><th>What's in it</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td class="num">$0</td><td>Guided reading for the public-domain shelf and for 3 imported books at a time, ads off</td></tr>
+          <tr><td>Pro (phase 1)</td><td class="num">$2.99/mo · $19.99/yr · $39.99 once</td><td>Unlimited imports, correction editor, synced progress, offline, reading settings. A one-time price works because Pro has no content costs.</td></tr>
+          <tr><td>Coins (phase 2)</td><td class="num">100 coins = $0.99</td><td>Pay per chapter on creator series (30–60 coins each), or unlock early chapters before they go free</td></tr>
+          <tr><td>All-you-can-read (phase 3)</td><td class="num">$4.99/mo · $39.99/yr</td><td>The licensed catalog plus everything in Pro. Raise the price only once you have titles people ask for by name.</td></tr>
+          <tr><td>Publisher conversion (B2B)</td><td class="num">quoted per catalog</td><td>Automatic panel and bubble data, checked by a person, delivered in their format. Test the price with your first 3 publishers.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Offer yearly plans prominently: they cut cancellations and, on Apple, a subscriber's renewals after the first year are charged at 15%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="p row" id="calc" style="display:block">
+  <h2>Revenue calculator</h2>
+  <p class="cap" id="verdict">–</p>
+  <div class="presets" role="group" aria-label="Scenarios">
+    <button data-s="0">Reader app (phase 1)</button><button data-s="1">Creator platform (phase 2)</button><button data-s="2">Licensed catalog (phase 3)</button>
+  </div>
+  <div class="calc">
+    <div>
+      <div class="f"><label for="mau">Monthly active readers</label><input id="mau" type="number" min="0" step="1000"></div>
+      <div class="f"><label for="conv">Share who pay (%)</label><input id="conv" type="number" min="0" max="100" step="0.5"></div>
+      <div class="f"><label for="price">Average paid per payer per month ($)</label><input id="price" type="number" min="0" step="0.5"></div>
+      <div class="f"><label for="fee">Store or card fees (%)</label><input id="fee" type="number" min="0" max="100" step="1"></div>
+      <div class="f"><label for="share">Publisher or creator share of the rest (%)</label><input id="share" type="number" min="0" max="100" step="5"></div>
+      <div class="f"><label for="run">Servers and images per reader per month ($)</label><input id="run" type="number" min="0" step="0.005"></div>
+      <div class="f"><label for="fixed">Fixed costs per month ($)</label><input id="fixed" type="number" min="0" step="100"></div>
+      <p class="small">A paying share of 2–5% is a common range for free-to-paid apps. The average paid per payer is lower than the list price, because yearly plans are cheaper per month. Fixed costs cover tools, accounts and legal work spread over the year; they leave out your own pay.</p>
+    </div>
+    <div>
+      <div class="small">What's left each month</div>
+      <div class="big num" id="net">–</div>
+      <div class="small" id="yr">–</div>
+      <table class="out" style="margin-top:14px"><tbody id="out"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="p row" id="costs" style="display:block">
+  <h2>What it costs to start</h2>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Item</th><th>Cost</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Apple Developer Program</td><td class="num">$99/yr</td><td>Before the first iOS build</td></tr>
+      <tr><td>Google Play developer account</td><td class="num">$25 once</td><td>Before the first Android build</td></tr>
+      <tr><td>A Mac, or a cloud build service</td><td>about $0–1,000</td><td>For iOS builds</td></tr>
+      <tr><td>Backend: accounts, library, sync</td><td>Free tiers, then about $25+/mo</td><td>Phase 1</td></tr>
+      <tr><td>Image storage and delivery (use a provider with free egress, e.g. Cloudflare R2)</td><td>Cents per GB of storage per month</td><td>Phase 2</td></tr>
+      <tr><td>Billing service (e.g. RevenueCat)</td><td>Free at low revenue, then a small % of revenue</td><td>Phase 1</td></tr>
+      <tr><td>Lawyer: terms, privacy policy, creator and licence contracts</td><td>about $2,000–10,000</td><td>Before phases 2 and 3</td></tr>
+      <tr><td>Patent clearance check (see Legal)</td><td>about $2,000–7,500</td><td>Before launch</td></tr>
+      <tr><td>DMCA agent registration with the US Copyright Office</td><td class="num">$6</td><td>Before creator uploads open</td></tr>
+      <tr><td>Advances for licensed titles</td><td>From hundreds to thousands per title</td><td>Phase 3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">The lawyer, patent and per-title figures are rough ranges, not quotes. Get real ones before you commit.</p>
+</section>
+
+<div class="row r2">
+  <section class="p" id="legal">
+    <h2>Legal and risk</h2>
+    <ul>
+      <li><b>Patents on panel-by-panel reading.</b> comiXology (now Amazon) called its Guided View "patent-pending" in 2010. Before you launch, have a patent attorney run a freedom-to-operate search covering comiXology and Amazon.</li>
+      <li><b>Piracy.</b> Never ship scraping or URL import of other sites in the store app. App stores reject piracy tools, and it would end any publisher deal.</li>
+      <li><b>Creator uploads.</b> Register a DMCA agent, add a takedown form, and act on repeat infringers. Have creators confirm they own the rights.</li>
+      <li><b>Age ratings.</b> Manga often has mature content. Rate the app honestly, and filter mature titles by default.</li>
+      <li><b>Privacy.</b> Collect as little as you can. Reading history counts as personal data under GDPR and US state laws.</li>
+      <li><b>Store rules change.</b> The commission rules on both stores shifted in 2025–2026. Build in-app purchases first, and treat web payments as an addition.</li>
+    </ul>
+    <p class="small">This is a planning guide, not legal advice.</p>
+  </section>
+  <section class="p" id="launch">
+    <h2>Getting readers</h2>
+    <ul>
+      <li><b>Show the effect.</b> Short phone-screen videos of a page revealing panel by panel and bubble by bubble. It's the whole pitch in 10 seconds.</li>
+      <li><b>Pitch creators first.</b> Indie artists want readers and an easy way to deliver Kickstarter rewards. Each one brings their audience.</li>
+      <li><b>Read anywhere.</b> Publish a web reader too, so a link from a creator's site opens straight into guided reading.</li>
+      <li><b>Accessibility.</b> Big, one-at-a-time panels help people with low vision. Later, reading bubble text aloud (once text recognition is added) widens that market.</li>
+      <li><b>Communities.</b> Comics and manga forums and Discords, but follow each one's rules on self-promotion.</li>
+      <li><b>Track three numbers:</b> readers still active after 30 days; the share of readers who pay; panels corrected per 100 pages (how accurate detection really is).</li>
+    </ul>
+  </section>
+</div>
+
+<section class="p row" id="roadmap" style="display:block">
+  <h2>12-month plan</h2>
+  <div class="wrap"><table class="stack">
+    <thead><tr><th>Months</th><th>Build</th><th>Business</th><th>Ready to move on when</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1–2</td><td>Capacitor app, file import, cached detection, correction editor</td><td>Patent check, terms and privacy policy, store accounts</td><td>The app passes store review on both stores</td></tr>
+      <tr><td class="num">3–4</td><td>Accounts, sync, offline, Pro purchases, public-domain shelf</td><td>Launch phase 1; post demo videos</td><td>2% or more of active readers pay for Pro</td></tr>
+      <tr><td class="num">5–7</td><td>Creator uploads, server-side detection and review queue, coins</td><td>Sign 20–50 indie creators; DMCA setup</td><td>Creators earn money and bring readers</td></tr>
+      <tr><td class="num">8–10</td><td>Publisher conversion tool, protected downloads, reporting</td><td>First paid conversion jobs; open licensing talks</td><td>2–3 publishers paying for conversion</td></tr>
+      <tr><td class="num">11–12</td><td>Subscription catalog, payouts by reading time</td><td>First licensed back catalogs; launch the $4.99 tier</td><td>Catalog subscribers cover licence costs</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="p row" id="sources" style="display:block">
+  <h2>Sources</h2>
+  <p class="small">Fees and prices were checked on December 4, 2026 from news coverage, not official price pages; several conflict, so confirm them before relying on them.</p>
+  <ul class="small">
+    <li><a href="https://www.macrumors.com/2025/12/11/apple-app-store-fees-external-payment-links/">MacRumors: Apple can charge fees on external payment links (Dec 2025)</a></li>
+    <li><a href="https://www.macobserver.com/news/app-store-link-out-commission-rate-not-set-us/">Mac Observer: no US link-out commission rate set yet</a></li>
+    <li><a href="https://www.macrumors.com/2026/04/29/epic-games-wins-reversal-app-store-fee-battle/">MacRumors: Epic wins reversal of stay (Apr 2026)</a></li>
+    <li><a href="https://macrumors.com/2026/06/24/google-play-store-fee-change/">MacRumors: Google lowering Play Store fees (Jun 2026)</a></li>
+    <li><a href="https://www.ghacks.net/2026/06/25/google-play-billing-choice-program-goes-live-june-30-with-lower-developer-fees-and-third-party-billing/">gHacks: Google Play billing choice program goes live June 30</a></li>
+    <li><a href="https://www.helpnetsecurity.com/2026/03/05/google-play-store-changes-android-app-distribution/">Help Net Security: Play Store changes after Epic settlement</a></li>
+    <li><a href="https://www.oneesports.gg/anime/manga-plus-max-subscription-plan-shueisha/">ONE Esports: MANGA Plus MAX plans</a></li>
+    <li><a href="https://publishdrive.com/best-manga-subscription-services.html">PublishDrive: manga subscription services</a></li>
+    <li><a href="https://apps.apple.com/app/apple-store/id1545075904">App Store: Azuki</a></li>
+    <li><a href="https://savedelete.com/article/d-c-universe-infinite/">SaveDelete: DC Universe Infinite review</a></li>
+    <li><a href="https://bookriot.com/are-marvel-unlimited-and-dc-extended-universe-worth-it/">Book Riot: Marvel Unlimited and DC Universe Infinite</a></li>
+    <li><a href="https://www.bleedingcool.com/2010/11/16/comixology-to-give-guided-reading-to-all-publishers-and-creators/">Bleeding Cool: comiXology's patent-pending Guided View (2010)</a></li>
+  </ul>
+</section>
+
+</div>
+<script>
+{
+  const SUB = 4.99, RUN = 0.15, SHARE = 0.5;
+  const rows = [
+    { name: 'iPhone (Apple, 15%)', fee: SUB * 0.15 },
+    { name: 'Android (Google, 10% + 5%)', fee: SUB * 0.15 },
+    { name: 'Web (card fees)', fee: SUB * 0.029 + 0.30 },
+  ];
+  const money = (v) => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const whole = (v) => (v < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US');
+  const barsEl = document.getElementById('bars');
+  barsEl.innerHTML = rows.map((r) => {
+    const content = (SUB - r.fee) * SHARE;
+    const keep = SUB - r.fee - content - RUN;
+    const parts = [[r.fee, 'var(--grey)', 'Fees'], [content, 'var(--cap)', 'Publisher'], [RUN, 'var(--blue)', 'Servers'], [keep, 'var(--red)', 'You keep']];
+    const segs = parts.map(([v, c, l]) => `<span style="flex:0 0 ${(v / SUB * 100).toFixed(2)}%;background:${c}" title="${l} ${money(v)}"></span>`).join('');
+    return `<div><div class="bar-h"><span>${r.name}</span><span class="num">you keep ${money(keep)}</span></div><div class="bar" role="img" aria-label="${r.name}: fees ${money(r.fee)}, publisher ${money(content)}, servers ${money(RUN)}, you keep ${money(keep)}">${segs}</div><div class="small num" style="margin-top:4px">fees ${money(r.fee)} · publisher ${money(content)} · servers ${money(RUN)}</div></div>`;
+  }).join('');
+
+  const presets = [
+    { mau: 20000, conv: 2, price: 2.5, fee: 15, share: 0, run: 0.005, fixed: 300 },
+    { mau: 50000, conv: 3, price: 3.5, fee: 15, share: 60, run: 0.01, fixed: 1500 },
+    { mau: 100000, conv: 4, price: 4.2, fee: 15, share: 50, run: 0.015, fixed: 3000 },
+  ];
+  const ids = ['mau', 'conv', 'price', 'fee', 'share', 'run', 'fixed'];
+  const el = Object.fromEntries(ids.map((k) => [k, document.getElementById(k)]));
+  const btns = [...document.querySelectorAll('.presets button')];
+
+  const calc = () => {
+    const v = Object.fromEntries(ids.map((k) => [k, Math.max(0, Number(el[k].value) || 0)]));
+    const payers = v.mau * v.conv / 100;
+    const gross = payers * v.price;
+    const fees = gross * v.fee / 100;
+    const content = (gross - fees) * v.share / 100;
+    const running = v.mau * v.run;
+    const net = gross - fees - content - running - v.fixed;
+    const perReader = (v.conv / 100) * v.price * (1 - v.fee / 100) * (1 - v.share / 100) - v.run;
+    const breakEven = perReader > 0 ? Math.ceil(v.fixed / perReader) : Infinity;
+    document.getElementById('net').textContent = whole(net);
+    document.getElementById('net').classList.toggle('neg', net < 0);
+    document.getElementById('yr').textContent = `${whole(net * 12)} a year, before your own pay and taxes`;
+    const out = [
+      ['Paying readers', Math.round(payers).toLocaleString('en-US')],
+      ['Money in', whole(gross)],
+      ['Store or card fees', '−' + whole(fees)],
+      ['Publishers or creators', '−' + whole(content)],
+      ['Servers and images', '−' + whole(running)],
+      ['Fixed costs', '−' + whole(v.fixed)],
+      ['Break-even readers', breakEven === Infinity ? 'never at this price' : breakEven.toLocaleString('en-US')],
+    ];
+    document.getElementById('out').innerHTML = out.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+    document.getElementById('verdict').textContent = breakEven === Infinity
+      ? 'At these numbers each reader costs more than they bring in. Raise the paying share or price, or cut the share paid out.'
+      : `At these numbers you break even at about ${breakEven.toLocaleString('en-US')} monthly readers, and each extra 10,000 readers adds about ${whole(perReader * 10000)} a month.`;
+  };
+  const load = (i) => {
+    for (const k of ids) el[k].value = presets[i][k];
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+    calc();
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => load(i)));
+  ids.forEach((k) => el[k].addEventListener('input', () => { btns.forEach((b) => b.setAttribute('aria-pressed', 'false')); calc(); }));
+  load(0);
+}
+</script>
+</body>
+</html>
